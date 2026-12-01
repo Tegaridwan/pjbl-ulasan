@@ -7,6 +7,7 @@ use App\Http\Controllers\PenjualController;
 use App\Http\Controllers\ResponController;
 use App\Http\Controllers\TambahUlasanController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\LaporanController;
 
 
 // 1. Public / Guest Routes (Bisa Diakses Siapa Saja)
@@ -35,6 +36,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/penjual/edit', [PenjualController::class, 'edit'])->name('penjual.edit');
     Route::post('/simpan-penjual', [PenjualController::class, 'store'])->name('penjual.store');
     Route::get('/penjual/ulasan', [PenjualController::class, 'ulasan'])->name('penjual.ulasan');
+    Route::get('/penjual/ulasan/export', [LaporanController::class, 'exportExcel'])->name('export.excel');
     Route::post('/respon', [ResponController::class, 'store'])->name('respon.store');
 
     // --- AREA ADMIN (Kelola Kategori) ---
