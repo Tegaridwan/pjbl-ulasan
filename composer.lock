@@ -1404,12 +1404,8 @@
                 "issues": "https://github.com/laravel/sanctum/issues",
                 "source": "https://github.com/laravel/sanctum"
             },
-<<<<<<< HEAD
-            "time": "2026-11-02T15:42:32+00:00"
-=======
             "time": "2026-11-02T15:42:32+00:00",
             "published-time": "2026-11-10T16:10:14+00:00"
->>>>>>> main
         },
         {
             "name": "laravel/serializable-closure",
