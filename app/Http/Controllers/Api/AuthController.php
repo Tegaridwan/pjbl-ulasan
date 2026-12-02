@@ -22,6 +22,7 @@ class AuthController extends Controller
             'name'     => $validated['name'],
             'email'    => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'role'     => 'user' // (Opsional) Jika ingin default role saat register
         ]);
 
         $token = $user->createToken('auth_token')->plainTextToken;
@@ -65,6 +66,26 @@ class AuthController extends Controller
 
         return response()->json([
             'message' => 'Logout berhasil'
+        ], 200);
+    }
+
+    /**
+     * TAMBAHAN: Pemeriksaan sesi login dan role user yang sedang aktif
+     */
+    public function checkAuthAndRole(Request $request)
+    {
+        $user = $request->user(); // Mendapatkan user berdasarkan token Sanctum
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Data user berhasil dimuat',
+            'data' => [
+                'id' => $user->id,
+                'name' => $user->name,
+                'email' => $user->email,
+                'role' => $user->role, // Mengembalikan informasi role (misal: 'admin' atau 'user')
+                'is_admin' => $user->role === 'admin' // Boolean helper untuk frontend
+            ]
         ], 200);
     }
 }
