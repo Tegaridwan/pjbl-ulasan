@@ -12,11 +12,11 @@ class PenjualApiController extends Controller
     public function index()
     {
        
-        $penjualList = penjual::all();
+        $penjual = penjual::with(['ulasan.respon'])->get();
 
         return response()->json([
             'message' => 'List of sellers retrieved successfully',
-            'data' => $penjualList
+            'data' => $penjual
         ], 200);
     }
 
@@ -24,7 +24,7 @@ class PenjualApiController extends Controller
     public function show($id)
     {
         
-        $penjual = penjual::find($id);
+        $penjual = penjual::with(['ulasan.respon'])->find($id);
 
         if (!$penjual) {
             return response()->json([
