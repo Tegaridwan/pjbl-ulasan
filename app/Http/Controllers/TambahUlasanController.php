@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\ulasan;
+use App\Models\Ulasan;
 
 class TambahUlasanController extends Controller
 {   
@@ -21,7 +21,7 @@ class TambahUlasanController extends Controller
             'Rating' => 'required|integer|min:1|max:5',
         ]);
 
-        ulasan::create([
+        Ulasan::create([
             'Id_Penjual' => $validatedData['Id_Penjual'],
             'Nama_Pembeli' => $validatedData['Nama_Pembeli'],
             'Ulasan' => $validatedData['Ulasan'],

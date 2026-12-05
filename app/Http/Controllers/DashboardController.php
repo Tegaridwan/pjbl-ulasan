@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\penjual;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 
 class DashboardController extends Controller
 {
@@ -20,7 +21,7 @@ class DashboardController extends Controller
             });
         }
 
-        if ($request->filled('kategori')) {
+        if ($request->filled('kategori') && Schema::hasColumn('penjual', 'Id_Kategori')) {
             $query->where('Id_Kategori', $request->input('kategori'));
         }
 

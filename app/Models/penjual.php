@@ -10,6 +10,8 @@ class penjual extends Model
     protected $primaryKey = 'Id_Penjual';
 
     protected $fillable = [
+        'Id_Penjual',
+        'Id_User',
         'Id_Kategori',
         'Nama_Penjual',
         'Deskripsi',

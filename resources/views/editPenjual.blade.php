@@ -30,7 +30,7 @@
         @csrf
         <div class="flex flex-col md:flex-row md:items-start gap-2 md:gap-5 mb-6">
             <label for="Id_Kategori" class="md:w-[140px] text-[13px] font-bold md:pt-4">Kategori Toko</label>
-            <select id="Id_Kategori" name="Id_Kategori" required
+            <select id="Id_Kategori" name="Id_Kategori" {{ $kategoriList->isNotEmpty() ? 'required' : '' }}
                     class="w-full max-w-[550px] px-3.5 py-3.5 border border-[#dde1ea] rounded-xl text-sm outline-none focus:border-[#2878eb] bg-white">
                 @if($kategoriList->isEmpty())
                     <option value="">Belum ada kategori. Silakan hubungi admin.</option>

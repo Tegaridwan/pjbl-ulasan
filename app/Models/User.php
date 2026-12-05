@@ -51,7 +51,7 @@ class User extends Authenticatable
 
     public function ulasan()
     {
-        return $this->hasOne(ulasan::class, 'Id_Penjual', 'id');
+        return $this->hasOne(Ulasan::class, 'Id_Penjual', 'id');
     }
 
     public function penjual()
