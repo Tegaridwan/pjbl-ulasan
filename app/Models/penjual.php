@@ -24,7 +24,7 @@ class penjual extends Model
 
     public function ulasan()
     {
-        return $this->hasMany(ulasan::class, 'Id_Penjual', 'Id_Penjual');
+        return $this->hasMany(Ulasan::class, 'Id_Penjual', 'Id_Penjual');
     }
     public function kategori()
     {

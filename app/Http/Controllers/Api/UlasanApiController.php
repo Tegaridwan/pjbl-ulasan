@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use App\Models\ulasan;
+use App\Models\Ulasan;
 
 class UlasanApiController extends Controller
 {
@@ -12,7 +12,7 @@ class UlasanApiController extends Controller
     public function index()
     {
         // Mengambil data ulasan beserta data penjualnya (jika relasi Eloquent sudah dibuat)
-        $ulasan = ulasan::with('penjual')->get();
+        $ulasan = Ulasan::with('penjual')->get();
 
         return response()->json([
             'success' => true,
@@ -23,7 +23,7 @@ class UlasanApiController extends Controller
 
     public function byPenjual($id)
     {
-        $ulasan = ulasan::with('penjual')->where('Id_Penjual', $id)->get();
+        $ulasan = Ulasan::with('penjual')->where('Id_Penjual', $id)->get();
 
         return response()->json([
             'success' => true,
@@ -42,7 +42,7 @@ class UlasanApiController extends Controller
             'Rating'       => 'required|integer|min:1|max:5', // Rating antara 1 sampai 5
         ]);
 
-        $ulasan = ulasan::create($validatedData);
+        $ulasan = Ulasan::create($validatedData);
 
         return response()->json([
             'success' => true,
@@ -54,7 +54,7 @@ class UlasanApiController extends Controller
     // 3. READ DETAIL (GET): Menampilkan detail satu ulasan berdasarkan ID
     public function show($id)
     {
-        $ulasan = ulasan::with('penjual')->find($id);
+        $ulasan = Ulasan::with('penjual')->find($id);
 
         if (!$ulasan) {
             return response()->json([

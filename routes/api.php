@@ -20,20 +20,6 @@ use App\Http\Controllers\Api\AdminController;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
-// Data Penjual & Ulasan (Publik)
-Route::get('/penjual', [PenjualApiController::class, 'index']);
-Route::get('/penjual/{id}', [PenjualApiController::class, 'show']);
-Route::get('/ulasan', [UlasanApiController::class, 'index']);   
-Route::post('/ulasan', [UlasanApiController::class, 'store']);
-Route::get('/ulasan/penjual/{id}', [UlasanApiController::class, 'byPenjual']);
-
-// ---> KATEGORI PUBLIK (Siapa saja bisa melihat daftar kategori)
-Route::get('/kategori', [AdminController::class, 'indexKategori']);
-
-
-// ==========================================
-// 2. ROUTE TERAUTENTIKASI (Wajib Login / Sanctum)
-// ==========================================
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
@@ -57,13 +43,28 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/respon/{id}', [ResponApiController::class, 'destroy']);
 });
 
+// Data Penjual & Ulasan (Publik)
+Route::get('/penjual', [PenjualApiController::class, 'index']); // Daftar penjual
+Route::get('/ulasan', [UlasanApiController::class, 'index']); // Daftar ulasan
+Route::get('/penjual/{id}', [PenjualApiController::class, 'show']); // Detail penjual
+Route::post('/ulasan', [UlasanApiController::class, 'store']); // Tambah ulasan baru
+Route::get('/ulasan/penjual/{id}', [UlasanApiController::class, 'byPenjual']); // Daftar ulasan per penjual
+
+// ---> KATEGORI PUBLIK (Siapa saja bisa melihat daftar kategori)
+Route::get('/kategori', [AdminController::class, 'indexKategori']);
+
+
+// ==========================================
+// 2. ROUTE TERAUTENTIKASI (Wajib Login / Sanctum)
+// ==========================================
+
+
 
 // ==========================================
 // 3. ROUTE KHUSUS ADMIN (Sanctum + Admin Middleware)
 // ==========================================
 Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
-    // ---> DIPERBAIKI: Hapus kata 'admin/' karena sudah di-handle oleh prefix('admin')
-    Route::post('/kategori', [AdminController::class, 'storeKategori']);
-    Route::put('/kategori/{id}', [AdminController::class, 'updateKategori']);
-    Route::delete('/kategori/{id}', [AdminController::class, 'destroyKategori']);
+    Route::post('/kategori', [AdminController::class, 'storeKategori']); // Tambah kategori baru
+    Route::put('/kategori/{id}', [AdminController::class, 'updateKategori']); // Update kategori
+    Route::delete('/kategori/{id}', [AdminController::class, 'destroyKategori']); // Hapus kategori
 });
