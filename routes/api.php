@@ -7,6 +7,7 @@ use App\Http\Controllers\Api\PenjualApiController;
 use App\Http\Controllers\Api\UlasanApiController;
 use App\Http\Controllers\Api\ResponApiController;
 use App\Http\Controllers\Api\AdminController;
+use App\Http\Controllers\LaporanController;
 
 /*
 |--------------------------------------------------------------------------
@@ -36,6 +37,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Kelola data ulasan penjual
     Route::get('/penjual/ulasan', [PenjualApiController::class, 'myUlasan']);
+    Route::get('/penjual/ulasan/export', [LaporanController::class, 'exportExcel']);
 
     // Kelola respon ulasan
     Route::post('/respon', [ResponApiController::class, 'store']);

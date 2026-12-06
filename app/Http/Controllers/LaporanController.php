@@ -3,16 +3,16 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer;
 use Throwable;
 
 class LaporanController extends Controller
 {
-    public function exportExcel()
+    public function exportExcel(Request $request)
     {
-        $penjual = Auth::user()->penjual;
+        $penjual = $request->user()->penjual;
         abort_if($penjual === null, 404, 'Toko tidak ditemukan.');
 
         $filePath = tempnam(sys_get_temp_dir(), 'laporan-ulasan-');
