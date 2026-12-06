@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Kategori;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class AdminController extends Controller
 {
@@ -20,6 +21,10 @@ class AdminController extends Controller
     // 2. Menambah kategori baru
     public function storeKategori(Request $request)
     {
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Akses khusus Admin.');
+        }
+
         $request->validate([
             'Nama_Kategori' => 'required|string|max:255',
             'Deskripsi_Kategori' => 'nullable|string',
@@ -38,6 +43,10 @@ class AdminController extends Controller
     // 3. Memperbarui kategori
     public function updateKategori(Request $request, $id)
     {
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Akses khusus Admin.');
+        }
+
         $kategori = Kategori::find($id);
         if (!$kategori) {
             return response()->json(['message' => 'Kategori tidak ditemukan'], 404);
@@ -61,6 +70,10 @@ class AdminController extends Controller
     // 4. Menghapus kategori
     public function destroyKategori($id)
     {
+        if (Auth::user()->role !== 'admin') {
+            abort(403, 'Akses khusus Admin.');
+        }
+
         $kategori = Kategori::find($id);
         if (!$kategori) {
             return response()->json(['message' => 'Kategori tidak ditemukan'], 404);
