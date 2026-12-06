@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\penjual;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use OpenSpout\Common\Entity\Row;
 use OpenSpout\Writer\XLSX\Writer;
 use Throwable;
@@ -12,7 +14,9 @@ class LaporanController extends Controller
 {
     public function exportExcel(Request $request)
     {
-        $penjual = $request->user()->penjual;
+        $userId = $request->user()->id;
+        $penjual = penjual::find($userId)
+            ?? (Schema::hasColumn('penjual', 'Id_User') ? $request->user()->penjual : null);
         abort_if($penjual === null, 404, 'Toko tidak ditemukan.');
 
         $filePath = tempnam(sys_get_temp_dir(), 'laporan-ulasan-');

@@ -54,6 +54,8 @@ class AdminController extends Controller
 
         $validated = $request->validate([
             'Nama_Kategori' => 'required|string|max:255',
+            'Deskripsi_Kategori' => 'nullable|string',
+            'jumlah_produk' => 'nullable|integer',
         ]);
 
         $kategori->update($validated);

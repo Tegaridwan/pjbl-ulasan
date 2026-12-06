@@ -59,12 +59,18 @@ return [
             'prefix_indexes' => true,
             'strict' => true,
             'engine' => null,
-            // UNTUK OS WINDOWS
-            'options' => null,
-            // UNTUK OS LINUX
-            // 'options' => extension_loaded('pdo_mysql') ? array_filter([
-            //     PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA', '/etc/ssl/certs/ca-certificates.crt'),
-            // ]) : [],
+            // Otomatis aktifkan SSL CA di Render/TiDB (Linux), dan tetap kosong di MySQL lokal (Windows/Linux)
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env(
+                    'MYSQL_ATTR_SSL_CA',
+                    ((env('APP_ENV') === 'production'
+                        || str_contains((string) env('DB_HOST', ''), 'tidbcloud.com')
+                        || (string) env('DB_PORT') === '4000')
+                        && is_file('/etc/ssl/certs/ca-certificates.crt'))
+                        ? '/etc/ssl/certs/ca-certificates.crt'
+                        : null
+                ),
+            ]) : [],
         ],
 
         'mariadb' => [

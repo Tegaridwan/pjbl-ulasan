@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Schema;
 use App\Models\penjual;
 
 class PenjualApiController extends Controller
@@ -95,17 +96,28 @@ class PenjualApiController extends Controller
         
         $userId = $request->user()->id;
 
+        $data = [
+            'Nama_Penjual' => $request->Nama_Penjual,
+            'Deskripsi' => $request->Deskripsi ?? '',
+            'Alamat_Penjual' => $request->Alamat_Penjual,
+            'No_Telp_Penjual' => $request->No_Telp_Penjual,
+        ];
+
+        if (Schema::hasColumn('penjual', 'Id_Kategori')) {
+            $data['Id_Kategori'] = $request->Id_Kategori;
+        }
+
+        if (Schema::hasColumn('penjual', 'Id_User')) {
+            $data['Id_User'] = $userId;
+        }
+
         // Simpan data penjual ke database
-        $penjual = penjual::updateOrCreate(
-            ['Id_Penjual' => $userId], // Gunakan Id_Penjual dari pengguna yang sedang login
-            [
-                'Id_Kategori' => $request->Id_Kategori,
-                'Nama_Penjual' => $request->Nama_Penjual,
-                'Deskripsi' => $request->Deskripsi,
-                'Alamat_Penjual' => $request->Alamat_Penjual,
-                'No_Telp_Penjual' => $request->No_Telp_Penjual,
-            ]
+        penjual::updateOrCreate(
+            ['Id_Penjual' => $userId],
+            $data
         );
+
+        $penjual = penjual::find($userId);
 
         return response()->json([
             'message' => 'Toko berhasil disimpan!',
