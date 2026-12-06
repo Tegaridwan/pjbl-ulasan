@@ -85,6 +85,7 @@ class PenjualApiController extends Controller
     {
         // Validasi input
         $request->validate([
+            'Id_Kategori' => 'nullable|integer|exists:kategoris,Id_Kategori',
             'Nama_Penjual' => 'required|string|max:255',
             'Deskripsi' => 'nullable|string',
             'Alamat_Penjual' => 'required|string|max:255',
@@ -98,6 +99,7 @@ class PenjualApiController extends Controller
         $penjual = penjual::updateOrCreate(
             ['Id_Penjual' => $userId], // Gunakan Id_Penjual dari pengguna yang sedang login
             [
+                'Id_Kategori' => $request->Id_Kategori,
                 'Nama_Penjual' => $request->Nama_Penjual,
                 'Deskripsi' => $request->Deskripsi,
                 'Alamat_Penjual' => $request->Alamat_Penjual,
