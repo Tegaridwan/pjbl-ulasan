@@ -52,13 +52,11 @@ class AdminController extends Controller
             return response()->json(['message' => 'Kategori tidak ditemukan'], 404);
         }
 
-        $request->validate([
+        $validated = $request->validate([
             'Nama_Kategori' => 'required|string|max:255',
-            'Deskripsi_Kategori' => 'required|string',
-            'jumlah_produk' => 'required|integer',
         ]);
 
-        $kategori->update($request->all());
+        $kategori->update($validated);
 
         return response()->json([
             'status' => 'success',
