@@ -12,12 +12,8 @@ use App\Http\Controllers\LaporanController;
 
 // 1. Public / Guest Routes (Bisa Diakses Siapa Saja)
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
-Route::get('/ulasan/{id}', [TambahUlasanController::class, 'create'])->name('ulasan.create');
 
-Route::prefix('ulasan')->group(function () {
-    Route::get('/{id}', [TambahUlasanController::class, 'create'])->name('ulasan.create');
-    Route::post('/', [TambahUlasanController::class, 'store'])->name('ulasan.store');
-});
+Route::post('/ulasan', [TambahUlasanController::class, 'store'])->name('ulasan.store');
 
 // 2. Guest Routes (Khusus Pengunjung yang Belum Login)
 Route::middleware('guest')->group(function () {

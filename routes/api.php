@@ -39,8 +39,6 @@ Route::middleware('auth:sanctum')->group(function () {
 
     // Kelola respon ulasan
     Route::post('/respon', [ResponApiController::class, 'store']);
-    Route::put('/respon/{id}', [ResponApiController::class, 'update']);
-    Route::delete('/respon/{id}', [ResponApiController::class, 'destroy']);
 });
 
 // Data Penjual & Ulasan (Publik)
@@ -49,6 +47,7 @@ Route::get('/ulasan', [UlasanApiController::class, 'index']); // Daftar ulasan
 Route::get('/penjual/{id}', [PenjualApiController::class, 'show']); // Detail penjual
 Route::post('/ulasan', [UlasanApiController::class, 'store']); // Tambah ulasan baru
 Route::get('/ulasan/penjual/{id}', [UlasanApiController::class, 'byPenjual']); // Daftar ulasan per penjual
+Route::get('/ulasan/{id}', [UlasanApiController::class, 'show'])->whereNumber('id');
 
 // ---> KATEGORI PUBLIK (Siapa saja bisa melihat daftar kategori)
 Route::get('/kategori', [AdminController::class, 'indexKategori']);
